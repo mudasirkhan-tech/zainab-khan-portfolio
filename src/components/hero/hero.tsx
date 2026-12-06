@@ -266,6 +266,8 @@ export function Hero() {
     } catch {
       /* ignore */
     }
+    // Full page navigation is intentional to replay the cinematic intro.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     location.assign("/home?intro=1");
   };
 

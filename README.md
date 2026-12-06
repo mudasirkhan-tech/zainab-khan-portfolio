@@ -74,3 +74,23 @@ Seven websites (LUGZ, Porter & York, ShopCart, OSW, ThreadSphere LLC, Ferron Imm
 
 ## Project screenshots
 All 10 projects are visible. The seven extra websites expect `public/images/projects/<id>.jpg` (lugz, porter-york, shopcart, osw, threadsphere, ferron, mg-directory). Until a file exists the card shows the labelled "Concept preview". Create them automatically on your PC: `npm i -D playwright && npx playwright install chromium && npm run screenshots`.
+
+## Windows install, checks and deployment (PowerShell 5.1)
+
+```powershell
+cd D:\projects\classmate\zainab-portfolio
+node -v                      # needs Node 20.9 or newer
+npm install                  # creates package-lock.json (commit it)
+npm audit
+npm audit --omit=dev
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run dev                  # http://localhost:3000
+```
+
+Copy `.env.example` to `.env.local` and fill in your own values (never commit it).
+Deploy on Vercel: import the repo, add the same variables under Settings > Environment Variables
+(Firebase + Resend), then deploy. See `SECURITY-FIX-REPORT.md` for what changed in the dependencies
+and what still has to be verified on your computer.

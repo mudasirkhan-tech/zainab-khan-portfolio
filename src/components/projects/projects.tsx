@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Loader } from "lucide-react";
 import { AiChip, Platform } from "@/components/scene/art";
 import { Reveal } from "@/components/ui/reveal";
@@ -46,13 +46,13 @@ const STATUS_ICON = { Completed: CheckCircle2, "In Progress": Loader, "Being fin
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
-  const [cur, setCur] = useState(0);
+  const [cur, setCur] = useState(projects.length > 1 ? 1 : 0);
   const shown = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.kind === filter)), [filter]);
   const n = shown.length;
   const drag = useRef<number | null>(null);
-  useEffect(() => setCur(filter === "All" && n > 1 ? 1 : 0), [filter, n]);
 
-  const go = (d: number) => setCur((c) => (c + d + n) % n);
+
+  const go = (d: number) => { if (n > 1) setCur((c) => (c + d + n) % n); };
   const pos = (i: number) => {
     let d = (i - cur + n) % n;
     if (d > n / 2) d -= n;
@@ -82,7 +82,7 @@ export function Projects() {
         <Reveal className="mt-4">
           <div className="filters" role="group" aria-label="Filter projects">
             {FILTERS.map((f) => (
-              <button key={f} type="button" className="filter-chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              <button key={f} type="button" className="filter-chip" aria-pressed={filter === f} onClick={() => { if (f !== filter) { setFilter(f); setCur(f === "All" && projects.length > 1 ? 1 : 0); } }}>
                 {f === "All" ? "All Projects" : f}
               </button>
             ))}

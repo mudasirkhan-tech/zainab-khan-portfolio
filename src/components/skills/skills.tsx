@@ -8,7 +8,6 @@ import { BrandIcon, BRAND_COLOR, type BrandIconId } from "@/components/ui/brand-
 import { Reveal } from "@/components/ui/reveal";
 import { Ribbons } from "@/components/ui/ribbons";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 
 const ICON: Record<string, LucideIcon> = {
